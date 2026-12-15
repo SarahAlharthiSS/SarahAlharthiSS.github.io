@@ -10,12 +10,14 @@ import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
+// 1) the language the visitor picked before, 2) Arabic if their device is in Arabic, 3) English
 function getInitialLang() {
   try {
     const saved = localStorage.getItem("lang");
     if (saved === "ar" || saved === "en") return saved;
   } catch {}
-  return "en";
+  const langs = (typeof navigator !== "undefined" && (navigator.languages || [navigator.language])) || [];
+  return langs.some((l) => String(l).toLowerCase().startsWith("ar")) ? "ar" : "en";
 }
 
 export default function App() {

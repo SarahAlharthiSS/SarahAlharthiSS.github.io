@@ -93,6 +93,14 @@ export const ExternalIcon = ({ size = 16 }) => (
   </svg>
 );
 
+export const DownloadIcon = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base}>
+    <path d="M12 3v12" />
+    <path d="m7 10 5 5 5-5" />
+    <path d="M5 21h14" />
+  </svg>
+);
+
 export const ArrowUpIcon = ({ size = 18 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" {...base}>
     <path d="M12 19V5M5 12l7-7 7 7" />

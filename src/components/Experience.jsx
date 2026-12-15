@@ -22,6 +22,7 @@ export default function Experience({ t }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.7 }}
+              whileHover={{ y: -6, boxShadow: "0 24px 40px -24px rgba(33,33,33,0.55)" }}
             >
               <motion.span
                 className="job__dot"

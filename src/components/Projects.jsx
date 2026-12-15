@@ -1,114 +1,137 @@
-import { useRef, useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
 import SectionHead from "./SectionHead";
 import { shared } from "../content";
-import { stagger, inView } from "./motion";
 import { PlayIcon, CodeIcon, ExternalIcon, GitHubIcon } from "./Icons";
 
-function TiltCard({ children, color, fg }) {
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rx = useSpring(useTransform(my, [-0.5, 0.5], [6, -6]), { stiffness: 200, damping: 20 });
-  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-6, 6]), { stiffness: 200, damping: 20 });
+const ease = [0.22, 1, 0.36, 1];
 
-  const onMove = (e) => {
-    if (e.pointerType !== "mouse") return; // no tilt on touch screens
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width - 0.5);
-    my.set((e.clientY - r.top) / r.height - 0.5);
-  };
-  const reset = () => {
-    mx.set(0);
-    my.set(0);
-  };
+function useIsPhone() {
+  const query = "(max-width: 640px)";
+  const [phone, setPhone] = useState(() => typeof window !== "undefined" && window.matchMedia(query).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const on = () => setPhone(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return phone;
+}
+
+/* One project card: coloured side panel + details */
+function StackCard({ t, p, i }) {
+  const color = shared.projectColors[i];
+  const fg = shared.projectFg[i];
+  const link = shared.projectLinks[i];
 
   return (
-    <motion.article
-      className={`project ${fg === "#FFFFFF" ? "project--dark" : ""}`}
-      style={{ rotateX: rx, rotateY: ry, "--accent": color, "--accent-fg": fg }}
-      onPointerMove={onMove}
-      onPointerLeave={reset}
-      variants={{
-        hidden: { opacity: 0, y: 60, scale: 0.96 },
-        show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
-      }}
-      whileHover={{ y: -8 }}
-    >
-      {children}
-    </motion.article>
+    <div className="stack__slot" style={{ "--i": i }}>
+      <motion.article
+        className={`pcard ${fg === "#FFFFFF" ? "pcard--dark" : ""}`}
+        style={{ "--pc": color, "--pfg": fg }}
+        whileHover={{ y: -6 }}
+        initial={{ opacity: 0, y: 80 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8, ease }}
+      >
+        <div className="pcard__side">
+          <motion.span
+            className="pcard__num"
+            initial={{ opacity: 0, x: t.dir === "rtl" ? 30 : -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.25, ease }}
+          >
+            0{i + 1}
+          </motion.span>
+          <span className="pcard__kind">{p.kind}</span>
+          <h3 className="pcard__title" dir="ltr">
+            {shared.projectTitles[i]}
+          </h3>
+          <div className="pcard__tags">
+            {shared.projectTags[i].map((tag, k) => (
+              <motion.span
+                key={tag}
+                className="ptag"
+                dir="ltr"
+                initial={{ opacity: 0, scale: 0.6 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.35 + k * 0.06 }}
+              >
+                {tag}
+              </motion.span>
+            ))}
+          </div>
+          <span className="pcard__blob" aria-hidden="true" />
+        </div>
+
+        <div className="pcard__main">
+          <p className="pcard__desc">{p.desc}</p>
+          <ul className="pcard__points">
+            {p.points.map((pt, k) => (
+              <motion.li
+                key={pt}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.3 + k * 0.08, ease }}
+              >
+                {pt}
+              </motion.li>
+            ))}
+          </ul>
+          {link && (
+            <motion.a
+              href={link[0]}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pcard__link"
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.96 }}
+            >
+              {{ linkDemo: <PlayIcon />, linkNotebook: <CodeIcon />, linkGithub: <GitHubIcon /> }[link[1]]}
+              {t[link[1]]}
+              <span className="pcard__arrow" aria-hidden="true">
+                <ExternalIcon />
+              </span>
+            </motion.a>
+          )}
+        </div>
+      </motion.article>
+    </div>
   );
 }
 
 export default function Projects({ t }) {
-  const trackRef = useRef(null);
+  const stackRef = useRef(null);
+  const phone = useIsPhone();
   const [active, setActive] = useState(0);
 
-  // Mobile: cards scroll sideways — track which one is in view for the dots
+  // Phones: cards scroll sideways — track which one is in view for the dots
   const onScroll = () => {
-    const el = trackRef.current;
-    if (!el || !el.firstElementChild) return;
+    const el = stackRef.current;
+    if (!phone || !el || !el.firstElementChild) return;
     const step = el.firstElementChild.getBoundingClientRect().width + 16;
     setActive(Math.min(t.projects.length - 1, Math.round(Math.abs(el.scrollLeft) / step)));
   };
-
   const goTo = (i) => {
-    const el = trackRef.current;
+    const el = stackRef.current;
     if (!el || !el.firstElementChild) return;
     const step = el.firstElementChild.getBoundingClientRect().width + 16;
-    const sign = t.dir === "rtl" ? -1 : 1; // RTL scrolls toward negative values
-    el.scrollTo({ left: sign * i * step, behavior: "smooth" });
+    el.scrollTo({ left: (t.dir === "rtl" ? -1 : 1) * i * step, behavior: "smooth" });
   };
 
   return (
     <section id="projects" className="section">
       <div className="container">
         <SectionHead eyebrow={t.projEyebrow} title={t.projTitle} color="#FFD034" />
-        <motion.div className="projects" ref={trackRef} onScroll={onScroll} variants={stagger(0.15)} {...inView}>
+        <div className="stack" ref={stackRef} onScroll={onScroll}>
           {t.projects.map((p, i) => (
-            <TiltCard key={shared.projectTitles[i]} color={shared.projectColors[i]} fg={shared.projectFg[i]}>
-              <div className="project__top">
-                <span className="project__num" aria-hidden="true">
-                  0{i + 1}
-                </span>
-                <span className="project__kind">{p.kind}</span>
-                <h3 className="project__title" dir="ltr">
-                  {shared.projectTitles[i]}
-                </h3>
-              </div>
-              <div className="project__body">
-                <p>{p.desc}</p>
-                <ul>
-                  {p.points.map((pt) => (
-                    <li key={pt}>{pt}</li>
-                  ))}
-                </ul>
-                <div className="tags">
-                  {shared.projectTags[i].map((tag) => (
-                    <span key={tag} className="tag" dir="ltr">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                {shared.projectLinks[i] && (
-                  <motion.a
-                    href={shared.projectLinks[i][0]}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="project__link"
-                    whileHover={{ y: -2 }}
-                    whileTap={{ scale: 0.96 }}
-                  >
-                    {{ linkDemo: <PlayIcon />, linkNotebook: <CodeIcon />, linkGithub: <GitHubIcon /> }[shared.projectLinks[i][1]]}
-                    {t[shared.projectLinks[i][1]]}
-                    <span className="project__arrow" aria-hidden="true">
-                      <ExternalIcon />
-                    </span>
-                  </motion.a>
-                )}
-              </div>
-            </TiltCard>
+            <StackCard key={shared.projectTitles[i]} t={t} p={p} i={i} />
           ))}
-        </motion.div>
+        </div>
         <div className="projects__dots" role="tablist" aria-label={t.projTitle}>
           {t.projects.map((_, i) => (
             <button

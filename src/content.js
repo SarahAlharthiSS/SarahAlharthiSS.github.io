@@ -4,15 +4,15 @@ const { yellow: Y, blue: B, pink: P, white: W } = COLORS;
 
 const shared = {
   projectTags: [
-    ["LangChain", "LangGraph", "Firebase", "React"],
+    ["LangChain", "LangGraph", "RAG", "ChromaDB", "Firebase"],
     ["Python", "Power BI", "Predictive Modeling"],
     ["Python", "Scikit-learn", "Pandas", "Seaborn"],
     ["n8n", "OpenAI", "Google Drive", "Gmail"],
   ],
   projectTitles: ["SMA — Saudi Market Agent", "Price & Sales Analyzer", "Student Performance Prediction", "AI Sales Analyst"],
-  projectColors: [Y, B, P, "#212121"],
+  projectColors: [Y, B, P, "#A98BFF"],
   // text color on each card's colored header
-  projectFg: ["#212121", "#212121", "#212121", "#FFFFFF"],
+  projectFg: ["#212121", "#212121", "#212121", "#212121"],
   // [url, label key] — null = no button
   projectLinks: [
     ["https://drive.google.com/file/d/12OGf3_IBoSK_yu_Py0CnnhNUcUKJxadp/view?usp=sharing", "linkDemo"],
@@ -21,10 +21,10 @@ const shared = {
     ["https://github.com/SarahAlharthiSS/n8n-ai-automation-projects/tree/main", "linkGithub"],
   ],
   skillItems: [
-    ["Python", "LangChain", "LangGraph", "n8n"],
-    ["HTML", "CSS", "JavaScript", "React"],
-    ["Power BI", "Data Analysis", "Predictive Modeling", "Excel", "Pandas", "NumPy"],
-    ["Firebase"],
+    ["LangChain", "LangGraph", "Multi-Agent Systems", "RAG", "ChromaDB", "Prompt Engineering"],
+    ["n8n", "Workflow Automation", "API Integrations"],
+    ["Scikit-learn", "Classification Models", "Predictive Modeling", "Model Tuning"],
+    ["Python", "Pandas", "NumPy", "Power BI", "Excel", "Data Visualization", "Firebase"],
   ],
   skillColors: [Y, B, P, W],
 };
@@ -50,6 +50,7 @@ const en = {
   heroDesc:
     "Computer Science graduate working at the intersection of AI systems and data analytics, driving transformation aligned with Saudi Vision 2030.",
   ctaProjects: "View my projects",
+  ctaCV: "Download CV",
   scroll: "Scroll",
   aboutEyebrow: "About me",
   aboutTitle: "Data, AI, and smarter decisions",
@@ -69,7 +70,6 @@ const en = {
       points: [
         "Designed and deployed interactive Power BI dashboards for management decision-making.",
         "Contributed to the Price & Sales Analyzer, turning raw sales data into structured reporting.",
-        "Built responsive web interfaces (HTML, CSS, JavaScript) for internal reporting tools.",
       ],
     },
     {
@@ -78,9 +78,9 @@ const en = {
       program: "Tamheer Program",
       org: "PetroLube — Innovation & Transformation · Jeddah",
       points: [
+        "Building digital solutions and data analysis for the Commercial department.",
         "Developing an AI agent system to automate business workflows across the department.",
-        "Building the system’s frontend in React so users can interact with the agents.",
-        "Developing the Python backend and designing agent workflows with LangChain & LangGraph.",
+        "Building the agents in Python and designing their workflows with LangChain & LangGraph.",
       ],
     }
   ],
@@ -94,9 +94,7 @@ const en = {
       kind: "Multi-Agent System",
       desc: "A multi-agent platform that helps foreign investors evaluate Saudi Arabia’s investment environment in line with Vision 2030.",
       points: [
-        "Designed and built the Regulation Agent with LangChain & LangGraph.",
-        "Built the Firebase database architecture for market and regulatory data.",
-        "Developed the React frontend investors use to access insights.",
+        "Built the Regulation Agent using RAG with LangChain & LangGraph, storing embeddings in ChromaDB and syncing market and regulatory data to Firebase.",
       ],
     },
     {
@@ -106,7 +104,7 @@ const en = {
         "Analyzed and visualized 10,000+ sales records to monitor KPIs.",
         "Built and tested predictive AI models in Python.",
         "Automated reporting workflows, reducing manual work by 70%.",
-        "Adopted and used by the Innovation & Transformation department.",
+        "Adopted and used by the Marketing department.",
       ],
     },
     {
@@ -131,7 +129,7 @@ const en = {
   ],
   skillsEyebrow: "Toolbox",
   skillsTitle: "Skills",
-  skillGroups: ["AI, Agents & Automation", "Frontend Development", "Data & Business Intelligence", "Database"],
+  skillGroups: ["LLM Engineering", "AI Automation", "Machine Learning", "Data Analysis & BI"],
   softTitle: "Soft skills",
   soft: ["Problem Solving & Critical Thinking", "Creativity & Attention to Detail", "Time Management & Adaptability"],
   contactTitle: "Let’s build something together",
@@ -169,6 +167,7 @@ const ar = {
   heroDesc:
     "خريجة علوم حاسب أعمل في تقاطع أنظمة الذكاء الاصطناعي وتحليل البيانات، لدعم التحول بما يتوافق مع رؤية السعودية 2030.",
   ctaProjects: "شاهد مشاريعي",
+  ctaCV: "تحميل السيرة الذاتية",
   scroll: "مرّر",
   aboutEyebrow: "نبذة عني",
   aboutTitle: "بيانات، ذكاء اصطناعي، وقرارات أذكى",
@@ -188,7 +187,6 @@ const ar = {
       points: [
         "تصميم ونشر لوحات Power BI تفاعلية لتحليل البيانات ودعم قرارات الإدارة.",
         "المساهمة في مشروع Price & Sales Analyzer بتحويل بيانات المبيعات الخام إلى تقارير منظمة.",
-        "تطوير واجهات ويب متجاوبة بـ HTML وCSS وJavaScript لأدوات التقارير الداخلية.",
       ],
     },
     {
@@ -197,9 +195,9 @@ const ar = {
       program: "برنامج تمهير",
       org: "بترولوب — إدارة الابتكار والتحول · جدة",
       points: [
+        "بناء حلول رقمية وتحليل البيانات للإدارة التجارية.",
         "تطوير نظام وكلاء ذكاء اصطناعي لأتمتة سير العمل في إدارة الابتكار والتحول.",
-        "بناء الواجهات الأمامية للنظام باستخدام React لتمكين المستخدمين من التفاعل مع الوكلاء.",
-        "تطوير الواجهة الخلفية بـ Python وتصميم سير عمل الوكلاء باستخدام LangChain وLangGraph.",
+        "بناء الوكلاء بـ Python وتصميم سير عملهم باستخدام LangChain وLangGraph.",
       ],
     }
   ],
@@ -213,9 +211,7 @@ const ar = {
       kind: "نظام متعدد الوكلاء",
       desc: "منصة ذكية متعددة الوكلاء تساعد المستثمرين الأجانب على تقييم بيئة الاستثمار في السعودية بما يتوافق مع رؤية 2030.",
       points: [
-        "تصميم وبناء وكيل الأنظمة واللوائح باستخدام LangChain وLangGraph.",
-        "بناء قاعدة البيانات على Firebase لتخزين بيانات السوق واللوائح.",
-        "تطوير الواجهة الأمامية بـ React ليصل المستثمرون إلى الرؤى بسهولة.",
+        "بناء وكيل الأنظمة واللوائح بتقنية RAG باستخدام LangChain وLangGraph، مع تخزين الـ embeddings في ChromaDB ومزامنة بيانات السوق واللوائح مع Firebase.",
       ],
     },
     {
@@ -225,7 +221,7 @@ const ar = {
         "تحليل وتصوير أكثر من 10,000 سجل مبيعات لمتابعة مؤشرات الأداء.",
         "بناء واختبار نماذج ذكاء اصطناعي تنبؤية بـ Python.",
         "أتمتة تحديث البيانات والتقارير وتقليل العمل اليدوي بنسبة 70%.",
-        "تم اعتماده واستخدامه من قبل إدارة الابتكار والتحول.",
+        "تم اعتماده واستخدامه من قبل إدارة التسويق.",
       ],
     },
     {
@@ -248,13 +244,13 @@ const ar = {
       ],
     },
   ],
-  skillsEyebrow: "أشتغل بـ",
+  skillsEyebrow: "أدواتي",
   skillsTitle: "المهارات",
-  skillGroups: ["الذكاء الاصطناعي والوكلاء والأتمتة", "تطوير الواجهات", "البيانات وذكاء الأعمال", "قواعد البيانات"],
+  skillGroups: ["هندسة النماذج اللغوية", "الأتمتة بالذكاء الاصطناعي", "تعلّم الآلة", "تحليل البيانات وذكاء الأعمال"],
   softTitle: "مهارات شخصية",
   soft: ["حل المشكلات والتفكير النقدي", "الإبداع والاهتمام بالتفاصيل", "إدارة الوقت والمرونة"],
-  contactTitle: "نشتغل مع بعض؟",
-  contactText: "عندك مشروع أو فرصة أو حاب تسلّم؟ أرسل لي رسالة وبرد عليك.",
+  contactTitle: "ودّكم بتعاون بيننا؟",
+  contactText: "عندكم مشروع أو فرصة، أو ودّكم بس تسلّمون؟ أرسلوا لي رسالة وبرد عليكم.",
   fName: "اسمك",
   fEmail: "بريدك الإلكتروني",
   fMsg: "رسالتك",

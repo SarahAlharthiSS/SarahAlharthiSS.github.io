@@ -3,6 +3,8 @@ export const LINKS = {
   github: "https://github.com/SarahAlharthiSS",
   linkedin: "https://www.linkedin.com/in/sarah-alharthi-973921348/",
   email: "sarahalharthi013@gmail.com",
+  // CV file inside the /public folder — replace it with your latest CV (keep the same file name)
+  cv: "./Sarah_Alharthi_CV.pdf",
 };
 
 // Optional: to receive contact-form messages directly in your inbox,
@@ -15,6 +17,7 @@ export const COLORS = {
   yellow: "#FFD034",
   blue: "#1F9AFF",
   pink: "#FF377A",
+  purple: "#A98BFF",
   white: "#FFFFFF",
   ink: "#212121",
 };
